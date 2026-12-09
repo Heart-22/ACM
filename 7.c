@@ -6,16 +6,16 @@ int gcd(int x, int y){
             x = y;
             y = temp;
         }
-    return x;
+        return x;
 }
 
 int main (void){
     int a, b, c, d;
     scanf("%d %d %d %d", &a, &b, &c, &d);
 
-    int gcd_1 = gcd(b, d);
+    int denom_gcd = gcd(b, d);
 
-    int lcm = (b / gcd_1) * d;
+    int lcm = (b / denom_gcd) * d;
 
     int fenzi_1 = a * (lcm / b);
     int fenzi_2 = c * (lcm / d);
@@ -25,8 +25,8 @@ int main (void){
     if(last_fenzi % last_fenmu == 0){
         printf("%d", last_fenzi / last_fenmu);
     }else{
-        int gcd_2 = gcd(last_fenzi, last_fenmu);
-        printf("%d/%d", last_fenzi / gcd_2, last_fenmu / gcd_2);
+        int reduce_by = gcd(last_fenzi, last_fenmu);
+        printf("%d/%d", last_fenzi / reduce_by, last_fenmu / reduce_by);
     }
 
     return 0;
